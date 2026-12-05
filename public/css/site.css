@@ -70,18 +70,21 @@ section{padding-block:clamp(64px,8vw,120px)}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand img{height:34px;width:auto;filter:invert(1)}
 .brand span{font-family:var(--serif);font-size:19px;letter-spacing:.06em;white-space:nowrap}
-.links{display:none;gap:28px;list-style:none;margin:0;padding:0}
-.links a{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.links{display:none;gap:20px;list-style:none;margin:0;padding:0}
+.links a{font-family:var(--sans);font-weight:500;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap}
 .links a:hover,.links a.active{color:var(--ink)}
 .links a.active{border-bottom:1px solid var(--gold)}
-.nav .btn{padding:12px 18px;font-size:11px}
-@media(max-width:1039px){.nav .btn{display:none}.brand span{font-size:17px}}
+.nav .btn{padding:12px 16px;font-size:11px;letter-spacing:.16em;white-space:nowrap}
+@media(max-width:1199px){.nav .btn{display:none}.brand span{font-size:17px}}
+@media(max-width:599px){.nav .wrap>div>.mode{display:none}}
+.mobile .mode{margin:14px 0 4px;display:none}
+@media(max-width:599px){.mobile .mode{display:inline-flex}}
 .menu-btn{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--ink);padding:10px 14px;font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .mobile{display:none;border-top:1px solid var(--rule);background:var(--paper)}
 .mobile.open{display:block}
 .mobile ul{list-style:none;margin:0;padding:10px var(--gr) 18px var(--gl);display:grid}
 .mobile a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-family:var(--serif);font-size:22px}
-@media(min-width:1040px){.links{display:flex}.menu-btn{display:none}.mobile{display:none!important}}
+@media(min-width:1200px){.links{display:flex}.menu-btn{display:none}.mobile{display:none!important}}
 
 /* page header */
 .ph{padding-block:clamp(56px,7vw,100px) clamp(40px,5vw,64px)}
@@ -255,3 +258,51 @@ details .a{padding:0 0 22px;max-width:62ch;color:var(--muted)}
 .marks{font-family:var(--sans);font-size:13px;color:#8a5a00;background:rgba(169,139,71,.14);padding:12px 14px;border-left:2px solid var(--gold)}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Two moods: Dinner (ivory, default) and Dancing (black and champagne) ---------- */
+.mode{display:inline-flex;border:1px solid var(--rule);padding:3px;gap:2px;background:transparent}
+.mode button{background:none;border:0;padding:7px 11px;font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
+.mode button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.mode button:hover{color:var(--ink)}
+.mode button[aria-pressed="true"]:hover{color:var(--paper)}
+@media(max-width:420px){.mode button{padding:7px 8px;font-size:10px;letter-spacing:.14em}}
+
+html[data-mode="party"]{
+  --ink:#f3eee4;
+  --paper:#0c0b0b;
+  --paper-2:#141212;
+  --black:#060606;
+  --gold:#d6bc7a;
+  --gold-soft:rgba(214,188,122,.5);
+  --muted:rgba(243,238,228,.64);
+  --rule:rgba(243,238,228,.14);
+  color-scheme:dark;
+  background:var(--paper);
+}
+html[data-mode="party"] .nav{background:rgba(12,11,11,.86)}
+html[data-mode="party"] .brand img{filter:none}
+html[data-mode="party"] .btn:hover,html[data-mode="party"] .btn.fill{color:#0c0b0b}
+html[data-mode="party"] .btn.fill:hover{color:var(--ink)}
+html[data-mode="party"] .mode button[aria-pressed="true"]{background:var(--gold);color:#0c0b0b}
+html[data-mode="party"] .field input,html[data-mode="party"] .field select{background:#141212;color:var(--ink)}
+html[data-mode="party"] .marks{color:var(--gold);background:rgba(214,188,122,.12)}
+html[data-mode="party"] .reviews .quote,html[data-mode="party"] .intro .lede{color:var(--gold)}
+html[data-mode="party"] .hero h1 em,html[data-mode="party"] .close h2{color:var(--gold)}
+html[data-mode="party"] .three .item{border-color:var(--gold-soft)}
+html[data-mode="party"] .hero,html[data-mode="party"] .close,html[data-mode="party"] .on-black{box-shadow:inset 0 0 0 1px rgba(214,188,122,.06)}
+
+/* photos that swap with the mood */
+.mood-party{display:none}
+html[data-mode="party"] .mood-party{display:block}
+html[data-mode="party"] .mood-dinner{display:none}
+
+/* mirror ball: slow drifting specks of light, party mood only */
+.disco{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden;display:none;mix-blend-mode:screen}
+html[data-mode="party"] .disco{display:block}
+.disco i{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95) 0%,rgba(255,228,170,.35) 40%,rgba(255,228,170,0) 70%);opacity:0;animation:driftA var(--d,48s) linear infinite,glow var(--g,7s) ease-in-out infinite;animation-delay:var(--o,0s),var(--o2,0s);will-change:transform,opacity;filter:blur(.3px)}
+.disco i:nth-child(odd){animation-name:driftB,glow}
+@keyframes driftA{from{transform:translate(-6vw,4vh)}to{transform:translate(8vw,-10vh)}}
+@keyframes driftB{from{transform:translate(5vw,-3vh)}to{transform:translate(-9vw,9vh)}}
+@keyframes glow{0%,100%{opacity:.08}50%{opacity:var(--p,.55)}}
+html.fade,html.fade body,html.fade section,html.fade header,html.fade footer,html.fade .nav,html.fade .mobile,html.fade .btn,html.fade .mode button{transition:background-color .7s ease,color .7s ease,border-color .7s ease}
+@media(prefers-reduced-motion:reduce){.disco i{animation:none;opacity:.25}}
