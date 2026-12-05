@@ -4,6 +4,7 @@ import Close from '../components/Close.astro';
 import Footer from '../components/Footer.astro';
 const { title, description = '', active = '', close = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const v = (import.meta.env.PUBLIC_BUILD || Date.now().toString(36));
 ---
 <!doctype html>
 <html lang="en">
@@ -21,7 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <script is:inline>try{if(localStorage.getItem('tpw-mode')==='party')document.documentElement.setAttribute('data-mode','party')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href={`/css/site.css?v=${v}`}>
 <slot name="head" />
 </head>
 <body>
