@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import body from '../../content/pages/answer.html?raw';
+---
+<Layout title="No" description="" active="" close={false}>
+  <meta slot="head" name="robots" content="noindex,nofollow">
+  <script is:inline>document.body.setAttribute('data-answer','n')</script>
+  <Fragment set:html={body} />
+</Layout>

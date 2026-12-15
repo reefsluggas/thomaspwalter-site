@@ -1,0 +1,20 @@
+<header class="ph"><div class="wrap"><span class="caps">Lead reply</span><h1 id="h">One second.</h1><p class="lede" id="p">Sending the reply.</p></div></header>
+<section style="padding-top:0"><div class="wrap"><p class="small" id="s"></p></div></section>
+<script>
+(function(){
+  var HOOKS = { y: 'https://hooks.zapier.com/hooks/catch/29840540/4rnlkyc/', n: 'https://hooks.zapier.com/hooks/catch/29840540/4rnlcmq/' };
+  var kind = document.body.getAttribute('data-answer');
+  var id = new URLSearchParams(location.search).get('i') || '';
+  var h = document.getElementById('h'), p = document.getElementById('p'), s = document.getElementById('s');
+  if (!id || !HOOKS[kind]) { h.textContent = 'That link is missing its code.'; p.textContent = 'Open the text again and tap the full link.'; return; }
+  var key = 'tpw-answer-' + id;
+  var done = null; try { done = localStorage.getItem(key); } catch (e) {}
+  if (done) { h.textContent = 'Already sent.'; p.textContent = 'You answered this one ' + (done === 'y' ? 'YES' : 'NO') + ' earlier. Nothing was sent again.'; return; }
+  fetch(HOOKS[kind] + '?i=' + encodeURIComponent(id), { method: 'POST', mode: 'no-cors', body: 'i=' + encodeURIComponent(id), headers: { 'Content-Type': 'text/plain' } })
+    .then(function(){ try { localStorage.setItem(key, kind); } catch (e) {}
+      if (kind === 'y') { h.textContent = 'Got it. You’re open.'; p.textContent = 'The “I’d love to set up a meeting” email is going out now with your scheduler link.'; }
+      else { h.textContent = 'Got it. You’re booked.'; p.textContent = 'The Modern Era Weddings email is going out now, with Mike copied.'; }
+      s.textContent = 'You can close this.'; })
+    .catch(function(){ h.textContent = 'That didn’t go through.'; p.textContent = 'Check your signal and tap the link again.'; });
+})();
+</script>
