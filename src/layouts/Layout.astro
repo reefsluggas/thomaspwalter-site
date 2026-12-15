@@ -2,7 +2,7 @@
 import Nav from '../components/Nav.astro';
 import Close from '../components/Close.astro';
 import Footer from '../components/Footer.astro';
-const { title, description = '', active = '', close = true } = Astro.props;
+const { title, description = '', active = '', close = true, closeKicker } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const v = (import.meta.env.PUBLIC_BUILD || Date.now().toString(36));
 ---
@@ -29,7 +29,7 @@ const v = (import.meta.env.PUBLIC_BUILD || Date.now().toString(36));
 <div class="disco" aria-hidden="true"></div>
 <Nav active={active} />
 <slot />
-{close && <Close />}
+{close && <Close kicker={closeKicker} />}
 <Footer />
 </body>
 </html>
